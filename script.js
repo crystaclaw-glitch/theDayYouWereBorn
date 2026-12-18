@@ -14,19 +14,7 @@ addEventListener('pointerdown',e=>{if(!e.target.closest('.dg,#ui'))pop(e.clientX
 // slides
 const S=$$('.slide');let c=0;const dots=$('#dots');S.forEach((_,i)=>{const b=document.createElement('b');b.onclick=()=>go(i);dots.appendChild(b)});
 function go(n){if(n<0||n>=S.length)return;c=n;S.forEach((s,i)=>{s.classList.toggle('active',i==n);s.classList.toggle('before',i<n);s.classList.toggle('after',i>n)});[...dots.children].forEach((b,i)=>b.classList.toggle('on',i==n));$('#prev').disabled=n==0;$('#next').disabled=n==S.length-1;if(n==0)countUp();vib(10)}
-$('#prev').onclick=()=>go(c-1);$('#next').onclick=()=>go(c+1);$('#rp').onclick=()=>// music: coba autoplay, kalau diblokir browser mulai di sentuhan pertama
-const bgm=$('#bgm'),mus=$('#mus');let offByUser=false;bgm.volume=.6;
-const upd=()=>mus.textContent=bgm.paused?'🔇':'🎵';
-const playM=()=>bgm.play().then(upd).catch(upd);
-playM();
-const unlock=e=>{if(e.target.closest&&e.target.closest('#mus'))return;if(!bgm.paused||offByUser)return cleanup();bgm.play().then(()=>{upd();cleanup()}).catch(()=>{})};
-const EV=['pointerdown','touchend','click','keydown'];
-const cleanup=()=>{if(!bgm.paused)EV.forEach(v=>removeEventListener(v,unlock,true))};
-EV.forEach(v=>addEventListener(v,unlock,true));
-mus.onclick=()=>{if(bgm.paused){offByUser=false;playM()}else{offByUser=true;bgm.pause();upd()}};
-document.addEventListener('visibilitychange',()=>{if(document.hidden)bgm.pause();else if(!offByUser)playM()});
-bgm.addEventListener('play',upd);bgm.addEventListener('pause',upd);
-go(0);
+$('#prev').onclick=()=>go(c-1);$('#next').onclick=()=>go(c+1);$('#rp').onclick=()=>go(0);
 addEventListener('keydown',e=>{if(e.key=='ArrowRight')go(c+1);if(e.key=='ArrowLeft')go(c-1)});
 let tx=0;addEventListener('touchstart',e=>tx=e.target.closest('.dg,#lm')?null:e.touches[0].clientX,{passive:true});addEventListener('touchend',e=>{if(tx==null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>70)go(c+(d<0?1:-1))});
 // slide 1
