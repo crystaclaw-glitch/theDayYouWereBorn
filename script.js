@@ -1,5 +1,5 @@
-// ✏️ UBAH DI SINI SAJA: semua tampilan umur & nama otomatis ikut berubah
-const BIRTHDAY_CONFIG={name:"my love",age:23,nickname:"My Favorite Guy",birthdayMessage:"Another beautiful chapter begins."};
+// ✏️ UBAH DI SINI SAJA. Catatan: 'age' (23) dipakai sebagai angka tanggal 23 di cover & jumlah alasan, BUKAN sebagai umur
+const BIRTHDAY_CONFIG={name:"my love",age:22,nickname:"My Favorite Guy",birthdayMessage:"Another beautiful chapter begins."};
 const A=BIRTHDAY_CONFIG.age,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],rnd=a=>a[Math.random()*a.length|0],vib=n=>navigator.vibrate&&navigator.vibrate(n);
 $$('[data-age]').forEach(e=>e.textContent=A);$$('[data-name]').forEach(e=>e.textContent=BIRTHDAY_CONFIG.name);$$('[data-nick]').forEach(e=>e.textContent=BIRTHDAY_CONFIG.nickname);
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t.h);t.h=setTimeout(()=>t.classList.remove('show'),3000)}
@@ -26,7 +26,7 @@ $('#mo').textContent=now.toLocaleDateString('id-ID',{month:'long',year:'numeric'
 const MS=['Hari ini kamu cukup. Titik. 💙','Ada seseorang yang diam-diam bersyukur kamu ada.','Kamu lebih kuat dari hari kemarin.','Istirahat itu bukan menyerah.','Semesta sedang menyiapkan sesuatu yang manis untukmu.','Senyummu mengubah suasana ruangan.','Tidak apa-apa kalau hari ini pelan-pelan.','Kamu dicintai, bahkan di hari-hari biasa.'];
 let g='';['M','S','S','R','K','J','S'].forEach(d=>g+=`<span class="w">${d}</span>`);for(let i=0;i<fd;i++)g+='<span class="w"></span>';for(let d=1;d<=dm;d++)g+=`<span ${d==now.getDate()?'class="td" data-td':''}>${d}</span>`;$('#gr').innerHTML=g;
 $$('#gr span:not(.w)').forEach(s=>s.onclick=e=>{if(s.hasAttribute('data-td')){mid();toast('💌 Hari ini adalah harimu. Dunia sedang berpesta diam-diam untukmu.')}else{toast(rnd(MS));pop(e.clientX,e.clientY,'💙')}});
-$('#hb').onclick=()=>{toast('The sweetest soul, versi ke-'+A+' 🌙');burst(innerWidth/2,innerHeight/2,40)};
+$('#hb').onclick=()=>{toast('The sweetest soul 🌙');burst(innerWidth/2,innerHeight/2,40)};
 // slide 3 wish
 const cake=$('#cake');let lit=0;
 $('#mw').onclick=e=>{if(lit)return;lit=1;cake.classList.add('lit');$('#bl').classList.add('show');burst(e.clientX,e.clientY,40);toast('Lilinnya menyala. Pejamkan mata, buat satu permintaan 🕯️')};
@@ -54,7 +54,7 @@ $('#wds').innerHTML=WS.map(w=>`<span style="--r:${(Math.random()*6-3).toFixed(1)
 $$('#wds span').forEach(s=>s.onclick=e=>{if(s.classList.contains('on'))return;s.classList.add('on');wd++;toast('Semoga hidup memberimu '+s.textContent+' ♡');pop(e.clientX,e.clientY,'✨');if(wd==WS.length){mid()}});
 $$('.gs svg').forEach((g,i)=>g.onclick=e=>{g.classList.remove('shk');void g.offsetWidth;g.classList.add('shk');burst(e.clientX,e.clientY,40);toast(['Hadiah pertama: pelukan dariku 🤗','Hadiah kedua: waktu yang tenang untukmu 🌙','Hadiah ketiga: seribu alasan untuk tersenyum 🌷'][i])});
 // slide 8 locket
-$('#lk').onclick=e=>{const l=$('#lk');l.classList.toggle('open');if(l.classList.contains('open')){mid();$('#lp').textContent='dari dulu sampai nanti, kamu tetap luar biasa ✨';toast(`Selamat ulang tahun ke-${A}, ${BIRTHDAY_CONFIG.nickname} ♡`)}else $('#lp').textContent='ketuk liontinnya 🔓'};
+$('#lk').onclick=e=>{const l=$('#lk');l.classList.toggle('open');if(l.classList.contains('open')){mid();$('#lp').textContent='dari dulu sampai nanti, kamu tetap luar biasa ✨';toast(`Selamat ulang tahun, ${BIRTHDAY_CONFIG.nickname} ♡`)}else $('#lp').textContent='ketuk liontinnya 🔓'};
 $$('.cds i').forEach(i=>i.onclick=e=>{i.classList.toggle('off');if(i.classList.contains('off'))toast('Satu doa lagi terkirim 🕯️')});
 // draggable stickers
 $$('.dg').forEach(e=>{let sx,sy,ox,oy;e.onpointerdown=v=>{v.stopPropagation();e.setPointerCapture(v.pointerId);sx=v.clientX;sy=v.clientY;ox=e.offsetLeft;oy=e.offsetTop;e.style.right='auto';e.style.bottom='auto';e.style.left=ox+'px';e.style.top=oy+'px';e.classList.add('hold');e.onpointermove=m=>{e.style.left=ox+m.clientX-sx+'px';e.style.top=oy+m.clientY-sy+'px'};e.onpointerup=()=>{e.classList.remove('hold');e.onpointermove=null;burst(e.getBoundingClientRect().left+15,e.getBoundingClientRect().top+15,10)}}});
