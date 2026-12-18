@@ -71,4 +71,6 @@ mus.onclick=()=>{if(bgm.paused){offByUser=false;playM()}else{offByUser=true;bgm.
 document.addEventListener('visibilitychange',()=>{if(document.hidden)bgm.pause();else if(!offByUser)playM()});
 bgm.addEventListener('play',upd);bgm.addEventListener('pause',upd);
 bgm.addEventListener('error',()=>toast('music.mp3 tidak bisa dimuat. Cek nama & lokasi filenya 🎵'));
+// layar pembuka: ketukan ini sekaligus memulai musik
+$('#open').onclick=()=>{$('#gate').classList.add('hide');offByUser=false;playM();burst(innerWidth/2,innerHeight/2,60);vib(20);countUp()};
 go(0);
