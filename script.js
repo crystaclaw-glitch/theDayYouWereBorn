@@ -61,7 +61,7 @@ $$('.dg').forEach(e=>{let sx,sy,ox,oy;e.onpointerdown=v=>{v.stopPropagation();e.
 // music: coba autoplay, kalau diblokir browser mulai di sentuhan pertama
 const bgm=$('#bgm'),mus=$('#mus');let offByUser=false;bgm.volume=.6;
 const upd=()=>mus.textContent=bgm.paused?'🔇':'🎵';
-const playM=()=>bgm.play().then(upd).catch(upd);
+const playM=()=>bgm.play().then(upd).catch(e=>{upd();if(e&&e.name!='NotAllowedError')toast('Musik gagal diputar: '+e.name)});
 playM();
 const unlock=e=>{if(e.target.closest&&e.target.closest('#mus'))return;if(!bgm.paused||offByUser)return cleanup();bgm.play().then(()=>{upd();cleanup()}).catch(()=>{})};
 const EV=['pointerdown','touchend','click','keydown'];
@@ -70,4 +70,5 @@ EV.forEach(v=>addEventListener(v,unlock,true));
 mus.onclick=()=>{if(bgm.paused){offByUser=false;playM()}else{offByUser=true;bgm.pause();upd()}};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)bgm.pause();else if(!offByUser)playM()});
 bgm.addEventListener('play',upd);bgm.addEventListener('pause',upd);
+bgm.addEventListener('error',()=>toast('music.mp3 tidak bisa dimuat. Cek nama & lokasi filenya 🎵'));
 go(0);
