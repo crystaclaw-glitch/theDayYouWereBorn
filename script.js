@@ -21,11 +21,11 @@ let tx=0;addEventListener('touchstart',e=>tx=e.target.closest('.dg,#lm')?null:e.
 function countUp(){const nv=$('#nv'),t0=performance.now();(function f(t){const p=Math.min((t-t0)/1500,1);nv.textContent=Math.round(A*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0)}
 $('#num').onclick=e=>{const n=$('#num');n.classList.remove('bn');void n.offsetWidth;n.classList.add('bn');burst(e.clientX,e.clientY,50);vib(20);if(e.target.closest('#cut'))toast(BIRTHDAY_CONFIG.birthdayMessage+' ✨')};
 // slide 2 calendar
-const now=new Date(),dm=new Date(now.getFullYear(),now.getMonth()+1,0).getDate(),fd=new Date(now.getFullYear(),now.getMonth(),1).getDay();
-$('#mo').textContent=now.toLocaleDateString('id-ID',{month:'long',year:'numeric'});
+const BD=new Date(),Y=BD.getFullYear(),M=11,DAY=23,dm=new Date(Y,M+1,0).getDate(),fd=new Date(Y,M,1).getDay();
+$('#mo').textContent=new Date(Y,M,1).toLocaleDateString('id-ID',{month:'long',year:'numeric'});
 const MS=['Hari ini kamu cukup. Titik. 💙','Ada seseorang yang diam-diam bersyukur kamu ada.','Kamu lebih kuat dari hari kemarin.','Istirahat itu bukan menyerah.','Semesta sedang menyiapkan sesuatu yang manis untukmu.','Senyummu mengubah suasana ruangan.','Tidak apa-apa kalau hari ini pelan-pelan.','Kamu dicintai, bahkan di hari-hari biasa.'];
-let g='';['M','S','S','R','K','J','S'].forEach(d=>g+=`<span class="w">${d}</span>`);for(let i=0;i<fd;i++)g+='<span class="w"></span>';for(let d=1;d<=dm;d++)g+=`<span ${d==now.getDate()?'class="td" data-td':''}>${d}</span>`;$('#gr').innerHTML=g;
-$$('#gr span:not(.w)').forEach(s=>s.onclick=e=>{if(s.hasAttribute('data-td')){mid();toast('💌 Hari ini adalah harimu. Dunia sedang berpesta diam-diam untukmu.')}else{toast(rnd(MS));pop(e.clientX,e.clientY,'💙')}});
+let g='';['M','S','S','R','K','J','S'].forEach(d=>g+=`<span class="w">${d}</span>`);for(let i=0;i<fd;i++)g+='<span class="w"></span>';for(let d=1;d<=dm;d++)g+=`<span ${d==DAY?'class="td" data-td':''}>${d}</span>`;$('#gr').innerHTML=g;
+$$('#gr span:not(.w)').forEach(s=>s.onclick=e=>{if(s.hasAttribute('data-td')){mid();toast('💌 Tanggal ini adalah harimu. Dunia sedang berpesta diam-diam untukmu.')}else{toast(rnd(MS));pop(e.clientX,e.clientY,'💙')}});
 $('#hb').onclick=()=>{toast('The sweetest soul 🌙');burst(innerWidth/2,innerHeight/2,40)};
 // slide 3 wish
 const cake=$('#cake');let lit=0;
