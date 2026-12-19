@@ -1,5 +1,5 @@
 // ✏️ UBAH DI SINI SAJA. Catatan: 'age' (23) dipakai sebagai angka tanggal 23 di cover & jumlah alasan, BUKAN sebagai umur
-const BIRTHDAY_CONFIG={name:"my love",age:23,nickname:"My Favorite Guy",birthdayMessage:"Another beautiful chapter begins."};
+const BIRTHDAY_CONFIG={name:"my love",age:23,nickname:"My Favorite",birthdayMessage:"Another beautiful chapter begins."};
 const A=BIRTHDAY_CONFIG.age,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],rnd=a=>a[Math.random()*a.length|0],vib=n=>navigator.vibrate&&navigator.vibrate(n);
 $$('[data-age]').forEach(e=>e.textContent=A);$$('[data-name]').forEach(e=>e.textContent=BIRTHDAY_CONFIG.name);$$('[data-nick]').forEach(e=>e.textContent=BIRTHDAY_CONFIG.nickname);
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t.h);t.h=setTimeout(()=>t.classList.remove('show'),3000)}
